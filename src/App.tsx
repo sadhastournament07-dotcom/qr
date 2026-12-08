@@ -41,7 +41,6 @@ function FeatureIcon({ name }: { name: FeatureIconName }) {
 }
 
 export function App() {
-  const [downloadStarted, setDownloadStarted] = useState(false);
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState<number | null>(null);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -58,7 +57,7 @@ export function App() {
               className="w-8 h-8 rounded object-contain bg-light-surface border border-light-outline-variant p-0.5 shrink-0"
             />
             <span className="font-title text-title-lg text-light-on-surface">
-              {APP_CONFIG.name}
+              {APP_CONFIG.brandName}
             </span>
           </div>
           <div className="flex items-center gap-gutter-sm">
@@ -112,20 +111,11 @@ export function App() {
                 id="download-apk-btn"
                 href={APP_CONFIG.apkDownloadUrl}
                 download={APP_CONFIG.apkFileName}
-                onClick={() => setDownloadStarted(true)}
                 className="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm bg-light-tertiary hover:bg-light-tertiary-container text-light-on-tertiary px-gutter-xl py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 <Download className="w-5 h-5" aria-hidden="true" />
                 <span>Download APK</span>
               </a>
-              {downloadStarted && (
-                <p
-                  id="download-status"
-                  className="font-label text-label-md text-light-primary md:text-right"
-                >
-                  Starting download: {APP_CONFIG.apkFileName}
-                </p>
-              )}
             </div>
           </div>
 
@@ -313,7 +303,7 @@ export function App() {
               className="w-7 h-7 rounded object-contain bg-light-surface border border-light-outline-variant p-0.5 shrink-0"
             />
             <span className="font-title text-title-md text-light-on-surface">
-              {APP_CONFIG.name}
+              {APP_CONFIG.brandName}
             </span>
           </div>
 

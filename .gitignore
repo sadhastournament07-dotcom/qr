@@ -29,6 +29,9 @@ pnpm-debug.log*
 *service-account*.json
 google-services.json
 
+# Binary packages
+*.apk
+
 # OS and editor files
 .DS_Store
 Thumbs.db

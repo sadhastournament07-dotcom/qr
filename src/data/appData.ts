@@ -18,14 +18,16 @@ export interface FeatureItem {
 }
 
 export const APP_CONFIG = {
-  name: "Sadha's",
+  brandName: "Sadha's",
+  name: "SADHA'S Player",
   subtitle: 'Sports Tournament Management',
   category: 'Sports',
   distributionLabel: 'Direct APK Download',
-  apkDownloadUrl: '/downloads/sadhas-player.apk',
+  apkDownloadUrl:
+    'https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.0/sadhas-player.apk',
   apkFileName: 'sadhas-player.apk',
-  version: 'v1.0.0',
-  apkSize: '24.5 MB',
+  version: '1.0.0',
+  apkSize: '72.59 MB',
   androidCompatibility: 'Android 8.0+',
   distribution: 'Direct APK',
   supportEmail: 'support@sadhas.app',
@@ -55,5 +57,5 @@ export const INSTALL_STEPS: string[] = [
   'Download the APK file.',
   'Open the downloaded file.',
   'Allow installation from the selected source if required.',
-  "Install and launch Sadha's.",
+  "Install and launch SADHA'S Player.",
 ];
