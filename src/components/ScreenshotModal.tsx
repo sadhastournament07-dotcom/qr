@@ -10,7 +10,7 @@ interface ScreenshotModalProps {
 }
 
 /**
- * Fullscreen modal previewing Player App screenshots with keyboard and button navigation.
+ * Fullscreen modal previewing SADHA'S app screenshots with keyboard and button navigation.
  */
 export function ScreenshotModal({
   screenshots,
@@ -35,6 +35,21 @@ export function ScreenshotModal({
 
   const index = activeIndex ?? 0;
   const current = screenshots[index] ?? screenshots[0];
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onChangeIndex((index - 1 + screenshots.length) % screenshots.length);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        onChangeIndex((index + 1) % screenshots.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeIndex, index, screenshots.length, onChangeIndex]);
 
   const handlePrev = () => {
     onChangeIndex((index - 1 + screenshots.length) % screenshots.length);

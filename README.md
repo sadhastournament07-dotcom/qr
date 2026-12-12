@@ -1,11 +1,11 @@
 # Sadha's — Sports Tournament Management | Android APK Download
 
-Official frontend download portal for the **Sadha's** Android Player Application (`com.sadhais.player`), built with React, Vite, TypeScript, and Tailwind CSS.
+Official frontend download portal for the **SADHA'S** Android application (`com.sadhais.player`), built with React, Vite, TypeScript, and Tailwind CSS.
 
 ## Features
 
 - Direct Android APK download served from GitHub Releases (`https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.1/sadhas-player.apk`)
-- Official Sadha's Player App branding and icons (`public/assets/`)
+- Official SADHA'S branding, icons (`public/assets/`), and app screenshots (`public/screenshots/`)
 - Application metadata overview (version, APK size, Android compatibility, distribution)
 - Key features showcase and step-by-step APK installation instructions
 - Interactive Privacy Policy and Contact Support dialogs

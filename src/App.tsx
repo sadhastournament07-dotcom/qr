@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   CalendarClock,
+  ChevronLeft,
+  ChevronRight,
   Download,
   IdCard,
   LayoutGrid,
@@ -44,6 +46,17 @@ export function App() {
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState<number | null>(null);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const scrollGallery = (direction: 'left' | 'right') => {
+    const el = galleryRef.current;
+    if (!el) return;
+    const distance = Math.max(240, Math.round(el.clientWidth * 0.7));
+    el.scrollBy({
+      left: direction === 'left' ? -distance : distance,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <>
@@ -53,7 +66,7 @@ export function App() {
           <div className="flex items-center gap-gutter-sm">
             <img
               src={APP_HEADER_ICON_URL}
-              alt="Sadha's official logo"
+              alt="SADHA'S official logo"
               className="w-8 h-8 rounded object-contain bg-light-surface border border-light-outline-variant p-0.5 shrink-0"
             />
             <span className="font-title text-title-lg text-light-on-surface">
@@ -81,7 +94,7 @@ export function App() {
             <div className="flex items-start gap-gutter-md md:gap-gutter-lg">
               <img
                 src={APP_LOGO_URL}
-                alt="Sadha's official Player App icon"
+                alt="SADHA'S official app icon"
                 className="w-20 h-20 md:w-24 md:h-24 rounded-lg object-contain bg-light-surface border border-light-outline-variant p-1.5 shrink-0"
               />
               <div className="flex flex-col gap-gutter-xs">
@@ -166,16 +179,37 @@ export function App() {
               Application screenshots
             </h2>
             {SCREENSHOTS.length > 0 && (
-              <span className="font-label text-label-md text-light-on-surface-variant">
-                Tap any screenshot to view fullscreen
-              </span>
+              <div className="flex items-center justify-between sm:justify-end gap-gutter-md">
+                <span className="font-label text-label-md text-light-on-surface-variant">
+                  Tap any screenshot to view fullscreen
+                </span>
+                <div className="hidden md:flex items-center gap-gutter-xs">
+                  <button
+                    type="button"
+                    onClick={() => scrollGallery('left')}
+                    aria-label="Scroll screenshots left"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-blue-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollGallery('right')}
+                    aria-label="Scroll screenshots right"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-blue-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  >
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             )}
           </div>
 
           {SCREENSHOTS.length > 0 ? (
             <div
+              ref={galleryRef}
               id="screenshot-gallery"
-              className="flex items-stretch gap-gutter-md overflow-x-auto pb-gutter-sm snap-x"
+              className="flex items-stretch gap-gutter-md overflow-x-auto pb-gutter-sm snap-x snap-mandatory scroll-smooth"
               role="list"
             >
               {SCREENSHOTS.map((shot, idx) => (
@@ -184,13 +218,17 @@ export function App() {
                   type="button"
                   role="listitem"
                   onClick={() => setActiveScreenshotIndex(idx)}
-                  className="shrink-0 w-44 sm:w-52 snap-start bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden hover:border-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="shrink-0 w-44 sm:w-52 snap-start bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden shadow-sm hover:border-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   aria-label={shot.ariaLabel}
                 >
                   <img
                     src={shot.src}
                     alt={shot.alt}
-                    className="w-full aspect-[9/16] object-cover block"
+                    width={477}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[477/1024] object-contain block"
                   />
                 </button>
               ))}
@@ -198,7 +236,7 @@ export function App() {
           ) : (
             <div className="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg text-center">
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Official Player App screenshots are not yet available.
+                Official SADHA&apos;S screenshots are not yet available.
               </p>
             </div>
           )}
@@ -218,7 +256,7 @@ export function App() {
             </h2>
           </div>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-            Sadha&apos;s is a dedicated sports tournament management application designed to
+            SADHA&apos;S is a dedicated sports tournament management application designed to
             simplify player registration, team management, match scheduling, tournament
             updates, and results.
           </p>
@@ -299,7 +337,7 @@ export function App() {
           <div className="flex items-center gap-gutter-sm">
             <img
               src={APP_FOOTER_LOGO_URL}
-              alt="Sadha's official logo"
+              alt="SADHA'S official logo"
               className="w-7 h-7 rounded object-contain bg-light-surface border border-light-outline-variant p-0.5 shrink-0"
             />
             <span className="font-title text-title-md text-light-on-surface">
@@ -347,7 +385,7 @@ export function App() {
         onClose={() => setIsPrivacyOpen(false)}
       >
         <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Sadha&apos;s collects only the tournament, player, and team details voluntarily
+          SADHA&apos;S collects only the tournament, player, and team details voluntarily
           submitted by organizers and participants to manage match schedules and results.
         </p>
         <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -365,7 +403,7 @@ export function App() {
       >
         <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
           For installation help, tournament organizer inquiries, or APK verification
-          support, reach the Sadha&apos;s support team at:
+          support, reach the SADHA&apos;S support team at:
         </p>
         <p className="font-label text-label-sm text-light-primary bg-light-blue-tint px-gutter-md py-gutter-sm rounded border border-sky-accent">
           {APP_CONFIG.supportEmail}
