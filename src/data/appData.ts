@@ -24,10 +24,10 @@ export const APP_CONFIG = {
   category: 'Sports',
   distributionLabel: 'Direct APK Download',
   apkDownloadUrl:
-    'https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.0/sadhas-player.apk',
+    'https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.1/sadhas-player.apk',
   apkFileName: 'sadhas-player.apk',
-  version: '1.0.0',
-  apkSize: '72.59 MB',
+  version: '1.0.1',
+  apkSize: '69.23 MB',
   androidCompatibility: 'Android 8.0+',
   distribution: 'Direct APK',
   supportEmail: 'support@sadhas.app',

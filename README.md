@@ -4,7 +4,7 @@ Official frontend download portal for the **Sadha's** Android Player Application
 
 ## Features
 
-- Direct Android APK download served from GitHub Releases (`https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.0/sadhas-player.apk`)
+- Direct Android APK download served from GitHub Releases (`https://github.com/sadhastournament07-dotcom/qr/releases/download/v1.0.1/sadhas-player.apk`)
 - Official Sadha's Player App branding and icons (`public/assets/`)
 - Application metadata overview (version, APK size, Android compatibility, distribution)
 - Key features showcase and step-by-step APK installation instructions
